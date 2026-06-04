@@ -97,7 +97,68 @@ titulo = tk.Label(janela,text="Sistema de Biblioteca",font=("arial",20,"bold"),b
 titulo.pack(pady=15)
 framel = tk.Frame(janela,bg"ecf0f1")
 Framel.pack(pady=10)
-tk.Label(
+tk.Label((frame1, text="livro", bg="#ecf0f1").grid(row=0, column=0)
+entrada_livro = tk.Entry(frame1, width=30)
+entrada_livro.grid(row=0, column=1, padx=5)
+
+botao_cadastrar = tk.Button(
+    frame1,
+    text="cadastrar",
+    bg="#3498db",
+    fg="white",
+    command=cadastrar_livro,
+)
+botao_cadastrar.grid(row=0, column=2, padx=5)
+
+tabela = ttk.Treeview(janela, columns=("id", "nome"), show="headings", height=10)
+tabela.heading("id", text="id")
+tabela.heading("nome", text="livro")
+tabela.column("id", width=80)
+tabela.column("nome", width=400)
+tabela.pack(padx=20, pady=15)
+tabela.bind("<ButtonRelease-1>", selecionar_livro)
+
+frame2 = tk.Frame(janela, bg="#ecf0f1")
+frame2.pack(pady=10)
+
+tk.Label(frame2, text="id", bg="#ecf0f1").grid(row=0, column=0)
+entrada_id = tk.Entry(frame2, width=10)
+entrada_id.grid(row=0, column=1, padx=5)
+
+tk.Label(frame2, text="aluno", bg="#ecf0f1").grid(row=0, column=2)
+entrada_aluno = tk.Entry(frame2, width=25)
+entrada_aluno.grid(row=0, column=3, padx=5)
+
+botao_emprestar = tk.Button(
+    frame2, text="emprestar", bg="#27ae60", fg="white", command=emprestar
+)
+botao_emprestar.grid(row=0, column=4, padx=5)
+
+frame3 = tk.Frame(janela, bg="#ecf0f1")
+frame3.pack(pady=20)
+
+botao_listar = tk.Button(
+    frame3,
+    text="listar empréstimos",
+    bg="#34495e",
+    fg="white",
+    width=20,
+    command=listar_emprestimos,
+)
+botao_listar.grid(row=0, column=0, padx=10)
+
+botao_excluir = tk.Button(
+    frame3,
+    text="excluir livro",
+    bg="#c0392b",
+    fg="white",
+    width=20,
+    command=excluir_livro,
+)
+botao_excluir.grid(row=0, column=1, padx=10)
+
+listar_livros()
+janela.mainloop()
 
 
 
